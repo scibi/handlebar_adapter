@@ -48,20 +48,11 @@ module slit_tool(
 ) {
     half_slit = cut_width / 2;
 
-    union() {
+    
         // Rectangular slit with a subtracted male part of the guide
         difference() {
+            union() {
             cube([cut_width, external_diameter, width + 1], center = true);
-
-            translate([half_slit, 0, 0])
-                guide_tool(
-                    guide_diameter = guide_diameter,
-                    guide_length = external_diameter + 1,
-                    guide_part = guide_part,
-                    segments = segments
-                );
-        }
-
         // Female groove: guide volume on the -X side
         translate([-half_slit, 0, 0])
             guide_tool(
@@ -71,17 +62,27 @@ module slit_tool(
                 segments = segments
             );
     }
+            translate([half_slit, 0, 0])
+                guide_tool(
+                    guide_diameter = guide_diameter,
+                    guide_length = external_diameter + 1,
+                    guide_part = guide_part,
+                    segments = segments
+                );
+        }
+
+
 }
 
 module handlebar_adapter(
-    external_diameter = 31.8,
-    internal_diameter = 25.4,
-    width = 10,
-    cut_width = 3,
+    external_diameter = 31.5,
+    internal_diameter = 22.4,
+    width = 15,
+    cut_width = 2,
     cut_both_sides = false,
-    guide_diameter = 5,
+    guide_diameter = 8,
     guide_part = 0.5,
-    segments = 64  // number of segments to smooth the cylinder
+    segments = 128  // number of segments to smooth the cylinder
 ) {
     // Basic conceptual check: internal_diameter should be smaller than external_diameter.
     // This is not enforced in code, but worth keeping in mind.
